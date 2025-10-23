@@ -1,10 +1,17 @@
 package it.unibas.mediapesata.modello;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Transient;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,7 +33,6 @@ public class Studente {
     private List<Esame> listaEsami = new ArrayList<Esame>();
 
     public Studente(String cognome, String nome, int matricola, int annoIscrizione) {
-        this.id = id;
         this.nome = nome;
         this.cognome = cognome;
         this.matricola = matricola;

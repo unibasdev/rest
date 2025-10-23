@@ -8,9 +8,9 @@ import it.unibas.mediapesata.persistenza.IDAOUtente;
 import it.unibas.mediapesata.util.JWTUtil;
 import it.unibas.mediapesata.util.Mapper;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.persistence.EntityNotFoundException;
 
 @Slf4j
 @ApplicationScoped

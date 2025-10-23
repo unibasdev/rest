@@ -11,12 +11,14 @@ configurations {
 dependencies {
     jdbcdriver "org.postgresql:postgresql:42.2.1"
     implementation "org.postgresql:postgresql:42.2.1"
-    implementation "org.hibernate:hibernate-core:5.6.11.Final"
-    implementation "org.hibernate:hibernate-validator:7.0.5.Final"
-    implementation "javax.validation:validation-api:2.0.1.Final"
+    implementation "org.hibernate:hibernate-core:6.6.33.Final"
+    implementation 'org.hibernate.validator:hibernate-validator:9.0.1.Final'
+    implementation 'org.hibernate.tool:hibernate-tools-orm:6.4.1.Final'
+    implementation 'org.hibernate.tool:hibernate-tools-utils:6.4.1.Final'
+    implementation 'jakarta.validation:jakarta.validation-api:3.1.1'
     implementation files('buildSrc/lib/it.unibas.hibernate-utils.jar')
-    runtimeOnly "jakarta.xml.bind:jakarta.xml.bind-api:2.3.3"
-    runtimeOnly "com.sun.xml.bind:jaxb-ri:2.3.3"
+    runtimeOnly "jakarta.xml.bind:jakarta.xml.bind-api:4.0.4"
+    runtimeOnly "org.glassfish.jaxb:jaxb-runtime:4.0.6"
 }
 
 task checkDBProperties() {

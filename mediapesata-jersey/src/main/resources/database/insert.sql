@@ -9,6 +9,6 @@ insert into esame (id, crediti, dataRegistrazione, insegnamento, lode, voto, stu
 insert into esame (id, crediti, dataRegistrazione, insegnamento, lode, voto, studente_id) values (5, 6, '2020-10-10', 'Calcolo', false, 24, 2);
 insert into esame (id, crediti, dataRegistrazione, insegnamento, lode, voto, studente_id) values (6, 3, '2020-10-20', 'Inglese', false, 26, 3);	
 
-insert into hibernate_sequences values('default', 7);
+insert into hibernate_sequences values('default', 100);
 
 COMMIT;

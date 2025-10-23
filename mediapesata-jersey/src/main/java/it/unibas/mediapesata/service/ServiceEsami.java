@@ -8,9 +8,9 @@ import it.unibas.mediapesata.persistenza.IDAOEsame;
 import it.unibas.mediapesata.persistenza.IDAOStudente;
 import it.unibas.mediapesata.util.Mapper;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.persistence.EntityNotFoundException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;

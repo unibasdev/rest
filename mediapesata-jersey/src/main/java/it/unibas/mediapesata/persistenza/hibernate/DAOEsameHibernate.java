@@ -3,11 +3,11 @@ package it.unibas.mediapesata.persistenza.hibernate;
 import it.unibas.mediapesata.modello.Esame;
 import it.unibas.mediapesata.persistenza.DAOException;
 import it.unibas.mediapesata.persistenza.IDAOEsame;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
