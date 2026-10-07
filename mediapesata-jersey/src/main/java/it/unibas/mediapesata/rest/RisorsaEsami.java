@@ -9,6 +9,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
@@ -30,7 +32,7 @@ public class RisorsaEsami {
             @Min(18) @Max(30) @QueryParam("voto") Integer voto,
             @QueryParam("lode") Boolean lode,
             @Min(1) @QueryParam("crediti") Integer crediti,
-            @QueryParam("dataRegistrazione") LocalDate dataRegistrazione
+            @QueryParam("dataRegistrazione") @PastOrPresent LocalDate dataRegistrazione
     ) {
         return serviceEsami.getAllEsami(insegnamento, voto, lode, crediti, dataRegistrazione);
     }
