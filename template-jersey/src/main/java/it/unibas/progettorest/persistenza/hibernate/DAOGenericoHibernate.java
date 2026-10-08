@@ -2,11 +2,15 @@ package it.unibas.progettorest.persistenza.hibernate;
 
 import it.unibas.progettorest.persistenza.DAOException;
 import it.unibas.progettorest.persistenza.IDAOGenerico;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Expression;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 
-import javax.persistence.criteria.*;
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +45,7 @@ public class DAOGenericoHibernate<T> implements IDAOGenerico<T> {
     @SuppressWarnings("unchecked")
     public T makePersistent(T entity) throws DAOException {
         try {
-            getSession().saveOrUpdate(entity);
+            getSession().persist(entity);
         } catch (HibernateException ex) {
             log.error("Error while making persistent object {}", entity, ex);
             throw new DAOException(ex);
@@ -52,7 +56,7 @@ public class DAOGenericoHibernate<T> implements IDAOGenerico<T> {
     @Override
     public void makeTransient(T entity) throws DAOException {
         try {
-            getSession().delete(entity);
+            getSession().remove(entity);
         } catch (HibernateException ex) {
             log.error("Error while making transient object {}", entity, ex);
             throw new DAOException(ex);
