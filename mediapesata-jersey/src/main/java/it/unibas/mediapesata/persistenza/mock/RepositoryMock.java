@@ -1,5 +1,6 @@
 package it.unibas.mediapesata.persistenza.mock;
 
+import it.unibas.mediapesata.enums.ERuolo;
 import it.unibas.mediapesata.modello.Esame;
 import it.unibas.mediapesata.modello.Studente;
 import it.unibas.mediapesata.modello.Utente;
@@ -11,8 +12,10 @@ public class RepositoryMock extends RepositoryGenericoMock {
     private static final RepositoryMock singleton = new RepositoryMock();
 
     private RepositoryMock() {
-        Utente u1 = new Utente("admin@unibas.it", "admin", "Pinco", "Palla");
+        Utente u1 = new Utente("admin@unibas.it", "admin", "Pinco", "Palla", ERuolo.ADMIN);
+        Utente u2 = new Utente("operatore@unibas.it", "operatore", "Tizio", "Caio", ERuolo.OPERATORE);
         saveOrUpdate(u1);
+        saveOrUpdate(u2);
         Studente s1 = new Studente("Rossi", "Mario", 1234, 2022);
         Studente s2 = new Studente("Verdi", "Giuseppe", 4321, 2022);
         saveOrUpdate(s1);

@@ -5,6 +5,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import it.unibas.mediapesata.enums.EStrategiaPersistenza;
 import it.unibas.mediapesata.modello.Configurazione;
 import it.unibas.mediapesata.persistenza.hibernate.DAOUtilHibernate;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.ws.rs.WebApplicationException;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.ext.ExceptionMapper;
 import jakarta.ws.rs.ext.Provider;
@@ -35,13 +37,21 @@ public class GenericExceptionFilter implements ExceptionMapper<Throwable> {
                 .build();
     }
 
-    private Response.Status getStatus(Throwable ex) {
-        if (ex instanceof jakarta.validation.ValidationException
-                || ex instanceof jakarta.ws.rs.BadRequestException
-                || ex instanceof IllegalArgumentException) {
-            return Response.Status.BAD_REQUEST;
+    private int getStatus(Throwable ex) {
+        if (ex instanceof WebApplicationException wae) {
+            // eccezioni JAX-RS (es. NotFoundException per una rotta inesistente): conservano il loro status
+            return wae.getResponse().getStatus();
         }
-        return Response.Status.INTERNAL_SERVER_ERROR;
+        if (ex instanceof EntityNotFoundException) {
+            return Response.Status.NOT_FOUND.getStatusCode();
+        }
+        if (ex instanceof SecurityException) {
+            return Response.Status.UNAUTHORIZED.getStatusCode();
+        }
+        if (ex instanceof jakarta.validation.ValidationException
+                || ex instanceof IllegalArgumentException) {
+            return Response.Status.BAD_REQUEST.getStatusCode();
+        }
+        return Response.Status.INTERNAL_SERVER_ERROR.getStatusCode();
     }
-
 }

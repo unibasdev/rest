@@ -1,7 +1,10 @@
 package it.unibas.mediapesata.modello;
 
+import it.unibas.mediapesata.enums.ERuolo;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -24,12 +27,15 @@ public class Utente {
     private String password;
     private String nome;
     private String cognome;
+    @Enumerated(EnumType.STRING)
+    private ERuolo ruolo;
 
-    public Utente(String email, String password, String nome, String cognome) {
+    public Utente(String email, String password, String nome, String cognome, ERuolo ruolo) {
         this.email = email;
         this.password = password;
         this.nome = nome;
         this.cognome = cognome;
+        this.ruolo = ruolo;
     }
 
 }

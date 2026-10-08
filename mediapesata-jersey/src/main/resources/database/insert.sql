@@ -1,6 +1,7 @@
 BEGIN TRANSACTION;
 
-insert into utente (id, email, password) values (1, 'admin@unibas.it', 'admin');
+insert into utente (id, email, password, nome, cognome, ruolo) values (1, 'admin@unibas.it', 'admin', 'Pinco', 'Palla', 'ADMIN');
+insert into utente (id, email, password, nome, cognome, ruolo) values (7, 'operatore@unibas.it', 'operatore', 'Tizio', 'Caio', 'OPERATORE');
 
 insert into studente (id, cognome, matricola, nome, annoIscrizione) values (2, 'Rossi', 1234, 'Mario', 2022);
 insert into studente (id, cognome, matricola, nome, annoIscrizione) values (3, 'Verdi', 4321, 'Giuseppe', 2022);

@@ -3,7 +3,7 @@ plugins {
 }
 
 ext {
-    buildWebAppDir = "$buildDir/webapp"
+    buildWebAppDir = layout.buildDirectory.dir("webapp").get().asFile.path
 }
 
 task checkTomcatProperties() {
@@ -83,6 +83,7 @@ task generateContext(dependsOn: [prepareDir]) {
 
 task copyWebapp() {
     doLast() {
+        def webAppDir = file('src/main/webapp')
         if (webAppDir.exists()) {
             ant.copy(todir: buildWebAppDir) {
                 fileset(dir: webAppDir)

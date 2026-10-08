@@ -31,6 +31,7 @@
         email varchar(255) unique,
         nome varchar(255),
         password varchar(255),
+        ruolo varchar(255) check (ruolo in ('ADMIN','OPERATORE')),
         primary key (id)
     );
 

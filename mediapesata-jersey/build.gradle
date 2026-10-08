@@ -2,12 +2,14 @@ plugins {
     id "war"
     id "tomcat"
     id "hibernate"
-    id "io.freefair.lombok" version "9.0.0"
+    id "io.freefair.lombok" version "9.8.0"
 }
 
 repositories {
     mavenCentral()
 }
+
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
 
 dependencies {
     //-------------- Jersey -----------------
@@ -17,11 +19,11 @@ dependencies {
     implementation "org.glassfish.jersey.core:jersey-server:3.1.11"
     implementation 'org.glassfish.jersey.ext.cdi:jersey-cdi1x:3.1.11'
     implementation 'org.glassfish.jersey.ext.cdi:jersey-cdi1x-servlet:3.1.11'
-    implementation 'org.jboss.weld.servlet:weld-servlet-core:5.1.6.Final' //CDI 3.0 - Weld 5.0.0 (CDI 4) richiede JDK >=11
+    implementation 'org.jboss.weld.servlet:weld-servlet-core:5.1.6.Final'
     implementation 'org.glassfish.jersey.ext:jersey-bean-validation:3.1.11'
     implementation 'org.glassfish.jersey.media:jersey-media-json-jackson:3.1.11'
-    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.6' //4.0.0 richiede JDK >=11
-    implementation 'jakarta.ws.rs:jakarta.ws.rs-api:4.0.0'
+    implementation 'org.glassfish.jaxb:jaxb-runtime:4.0.6'
+    implementation 'jakarta.ws.rs:jakarta.ws.rs-api:3.1.0'
     implementation 'org.glassfish.jersey.inject:jersey-hk2:3.1.11'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.20.0'
     //--------------  Mapper  -----------------

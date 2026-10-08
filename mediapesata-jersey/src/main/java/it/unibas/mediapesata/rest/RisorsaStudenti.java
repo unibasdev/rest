@@ -5,6 +5,7 @@ import it.unibas.mediapesata.enums.ETipoMediaPesata;
 import it.unibas.mediapesata.modello.dto.EsameDTO;
 import it.unibas.mediapesata.modello.dto.StudenteDTO;
 import it.unibas.mediapesata.service.ServiceStudenti;
+import jakarta.annotation.security.RolesAllowed;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
@@ -83,6 +84,7 @@ public class RisorsaStudenti {
 
     @DELETE
     @Path("/{idStudente}")
+    @RolesAllowed("ADMIN")
     public void eliminaStudente(
             @NotNull @PathParam("idStudente") long idStudente
     ) {
