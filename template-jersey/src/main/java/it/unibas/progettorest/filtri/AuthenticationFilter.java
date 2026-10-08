@@ -2,7 +2,6 @@ package it.unibas.progettorest.filtri;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import it.unibas.progettorest.persistenza.DAOFactory;
 import it.unibas.progettorest.util.JWTUtil;
 import jakarta.annotation.Priority;
 import jakarta.annotation.security.PermitAll;
@@ -59,8 +58,9 @@ public class AuthenticationFilter implements ContainerRequestFilter {
                 interrompiRichiesta("Utente " + emailUtente + " non trovato", requestContext);
                 return;
             }*/
+            String ruolo = null; // es. utente.getRuolo().name(): con null ogni @RolesAllowed nega l'accesso (403)
             SecurityContext originalSecurityContext = requestContext.getSecurityContext();
-            requestContext.setSecurityContext(new AppSecurityContext(emailUtente, originalSecurityContext.isSecure(), originalSecurityContext.getAuthenticationScheme()));
+            requestContext.setSecurityContext(new AppSecurityContext(emailUtente, ruolo, originalSecurityContext.isSecure(), originalSecurityContext.getAuthenticationScheme()));
         } catch (Exception e) {
             log.error("Errore durante la validazione del token {}", e.getMessage(), e);
             interrompiRichiesta("Token di autorizzazione non valido", requestContext);
@@ -84,11 +84,13 @@ public class AuthenticationFilter implements ContainerRequestFilter {
     class AppSecurityContext implements SecurityContext {
 
         private final String username;
+        private final String ruolo;
         private final boolean secure;
         private final String authenticationScheme;
 
-        public AppSecurityContext(String username, boolean secure, String authenticationScheme) {
+        public AppSecurityContext(String username, String ruolo, boolean secure, String authenticationScheme) {
             this.username = username;
+            this.ruolo = ruolo;
             this.secure = secure;
             this.authenticationScheme = authenticationScheme;
         }
@@ -115,7 +117,8 @@ public class AuthenticationFilter implements ContainerRequestFilter {
 
         @Override
         public boolean isUserInRole(String role) {
-            return true;
+            // usato da @RolesAllowed (RolesAllowedDynamicFeature) e da securityContext.isUserInRole(...)
+            return ruolo != null && ruolo.equals(role);
         }
 
     }
