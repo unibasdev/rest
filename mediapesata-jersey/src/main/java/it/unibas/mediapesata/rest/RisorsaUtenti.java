@@ -8,6 +8,7 @@ import jakarta.annotation.security.PermitAll;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
@@ -29,7 +30,7 @@ public class RisorsaUtenti {
     @Produces(MediaType.TEXT_PLAIN)
     @PermitAll
     public String login(
-            @Valid CredenzialiDTO credenziali
+            @NotNull @Valid CredenzialiDTO credenziali
     ) {
         return serviceUtenti.login(credenziali);
     }

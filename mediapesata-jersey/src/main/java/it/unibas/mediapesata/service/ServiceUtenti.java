@@ -27,7 +27,7 @@ public class ServiceUtenti {
             throw new SecurityException("Password non valida per l'utente " + credenzialiDTO.getEmail());
         }
         String token = JWTUtil.generaToken(credenzialiDTO.getEmail());
-        log.debug("All'utente {} e' stato generato il token {} ", credenzialiDTO.getEmail(), token);
+        log.debug("All'utente {} e' stato generato il token {}... ", credenzialiDTO.getEmail(), token.substring(0, 5));
         return token;
     }
 
